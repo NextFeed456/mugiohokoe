@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>押すな危険ボタン</title>
+<style>
+body {
+  text-align: center;
+  background: black;
+  color: white;
+}
+
+button {
+  margin-top: 100px;
+  width: 220px;
+  height: 220px;
+  font-size: 22px;
+  border-radius: 50%;
+  background: red;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">絶対に押すな</h1>
+<button onclick="playSound()">押すな</button>
+
+<script>
+let sounds = [];
+
+// 🔥 事前読み込み
+for (let i = 1; i <= 40; i++) {
+  let audio = new Audio("oho" + i + ".mp3");
+  audio.preload = "auto";
+  sounds.push(audio);
+}
+
+let count = 0;
+
+function playSound() {
+  count++;
+
+  let rand = sounds[Math.floor(Math.random() * sounds.length)];
+
+  // 🔥 連打対策（ここ重要）
+  let clone = rand.cloneNode();
+  clone.play();
+
+  document.getElementById("title").innerText =
+    "押した回数：" + count;
+
+  // 背景変化
+  document.body.style.background =
+    "hsl(" + Math.random()*360 + ",100%,20%)";
+}
+</script>
+
+</body>
+</html>
